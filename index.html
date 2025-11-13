@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Your Name — Creative Portfolio</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg1:#071019; --bg2:#041018;
+      --neon1:#20b2aa; --neon2:#2fe6c7;
+      --glass: rgba(255,255,255,0.04);
+      --max-width:1100px;
+      --card-radius:16px;
+    }
+    *{box-sizing:border-box;margin:0;padding:0}
+    html,body{height:100%}
+    body{
+      font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,"Helvetica Neue",Arial;
+      color:#e6ffff;
+      background: linear-gradient(120deg,var(--bg1),var(--bg2));
+      overflow-x:hidden; -webkit-font-smoothing:antialiased; -moz-osx-font-smoothing:grayscale;
+    }
+
+    /* flow layer */
+    .flowing-gradient{position:fixed;inset:0;z-index:0;pointer-events:none;mix-blend-mode:screen;opacity:0.75;background: linear-gradient(60deg, rgba(32,178,170,0.12), rgba(47,230,199,0.12), rgba(64,224,208,0.08));background-size:300% 300%;filter: blur(40px);animation: flow 18s linear infinite;transform:translateZ(0)}
+    @keyframes flow{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
+
+    .container{position:relative;z-index:6;max-width:var(--max-width);margin:0 auto;padding:30px 20px}
+
+    /* HERO with faded image */
+    .hero-wrap{position:relative;min-height:72vh;display:flex;align-items:center;justify-content:center}
+    .hero-bg{position:absolute;inset:0;background-size:cover;background-position:center;filter:blur(6px) saturate(90%);transform:translateZ(0);will-change:transform;opacity:0.9}
+    /* dark overlay to keep text readable */
+    .hero-overlay{position:absolute;inset:0;background:linear-gradient(180deg, rgba(4,8,12,0.6), rgba(4,8,12,0.7));backdrop-filter:blur(4px);}
+
+    header.hero{position:relative;z-index:3;text-align:center;padding:60px 16px}
+    .eyebrow{color:rgba(255,255,255,0.22);letter-spacing:2px;text-transform:uppercase;font-size:12px;margin-bottom:12px}
+    h1{font-size:clamp(28px,5vw,52px);line-height:1.02;margin-bottom:10px;background:linear-gradient(90deg,var(--neon1),var(--neon2));-webkit-background-clip:text;background-clip:text;color:transparent;font-weight:700}
+    .tagline{color:rgba(230,255,255,0.9);max-width:880px;margin:8px auto 18px}
+    .cursor{display:inline-block;width:2px;height:24px;background:linear-gradient(180deg,var(--neon2),var(--neon1));margin-left:8px;vertical-align:middle;animation:blink 1s steps(2) infinite}
+    @keyframes blink{50%{opacity:0}}
+
+    .cta{margin-top:18px;display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
+    .btn{border-radius:999px;padding:12px 18px;font-weight:600;text-decoration:none;border:1px solid rgba(255,255,255,0.06);background:linear-gradient(90deg, rgba(47,230,199,0.06), rgba(32,178,170,0.04));color:#eafffb;backdrop-filter: blur(6px);transition:transform .22s ease, box-shadow .22s ease}
+    .btn.primary{background:linear-gradient(90deg,var(--neon1),var(--neon2));box-shadow:0 10px 40px rgba(32,178,170,0.12);border:none}
+    .btn:hover{transform:translateY(-6px)}
+
+    /* layout grid */
+    .grid{display:grid;grid-template-columns:repeat(12,1fr);gap:18px}
+    .col-7{grid-column:span 7}
+    .col-5{grid-column:span 5}
+    @media (max-width:880px){.col-7,.col-5{grid-column:span 12}}
+
+    /* cards */
+    .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px;margin-top:18px}
+    .card{background:linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.02));border-radius:var(--card-radius);padding:18px;box-shadow:0 10px 40px rgba(2,8,12,0.6);border:1px solid rgba(255,255,255,0.03);overflow:hidden;position:relative;transform:translateY(40px);opacity:0}
+    .card .icon{width:56px;height:56px;border-radius:12px;display:inline-grid;place-items:center;background:linear-gradient(135deg,var(--neon2),var(--neon1));box-shadow:0 8px 30px rgba(32,178,170,0.12);margin-bottom:12px}
+    .card h3{font-size:18px;margin-bottom:8px}
+    .muted{color:rgba(255,255,255,0.64);font-size:14px}
+
+    /* showreel card */
+    .showreel-wrap{display:flex;justify-content:center;margin-top:40px}
+    .showreel-card{width:100%;max-width:900px;background:linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.02));border-radius:16px;overflow:hidden;padding:12px;border:1px solid rgba(255,255,255,0.04);box-shadow:0 20px 60px rgba(2,8,12,0.6);transform:translateY(40px);opacity:0}
+    .video-frame{position:relative;padding-top:56.25%;background:rgba(0,0,0,0.15);border-radius:12px;overflow:hidden}
+    .video-frame iframe,.video-frame video{position:absolute;inset:0;width:100%;height:100%;border:0}
+    .showreel-meta{padding:12px 6px 2px;color:rgba(230,255,255,0.9)}
+
+    /* skills */
+    .skill{margin-top:22px;padding:18px;border-radius:12px;background:rgba(255,255,255,0.02);border:1px solid rgba(255,255,255,0.03)}
+    .skill .row{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+    .skill .bar{height:12px;background:rgba(255,255,255,0.05);border-radius:999px;overflow:hidden}
+    .skill .bar > i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--neon1),var(--neon2));box-shadow:0 8px 24px rgba(47,230,199,0.12);transition:width 1.6s cubic-bezier(.2,.9,.2,1)}
+
+    .about{padding:18px;border-radius:12px;background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));border:1px solid rgba(255,255,255,0.03);box-shadow:0 10px 40px rgba(2,8,12,0.6)}
+
+    footer{margin-top:60px;padding:36px 20px;border-top:1px solid rgba(255,255,255,0.02);display:flex;justify-content:space-between;align-items:center;gap:12px}
+    footer .small{color:rgba(255,255,255,0.5);font-size:13px}
+
+    /* bubbles decorative */
+    .bubble{position:fixed;border-radius:50%;background:radial-gradient(circle at 30% 30%, rgba(47,230,199,0.18), rgba(32,178,170,0.08));filter:blur(14px);opacity:0.7;pointer-events:none;z-index:2}
+
+    /* visible state */
+    .visible{transform:translateY(0)!important;opacity:1!important}
+
+    @media (max-width:600px){h1{font-size:30px}}
+  </style>
+</head>
+<body>
+  <div class="flowing-gradient" aria-hidden></div>
+
+  <!-- decorative bubbles (different z-index so not blocking) -->
+  <div class="bubble" style="width:200px;height:200px;left:4%;top:55%;animation:float 14s ease-in-out infinite;--d:0s"></div>
+  <div class="bubble" style="width:260px;height:260px;right:6%;top:14%;animation:float 18s ease-in-out infinite;--d:2s"></div>
+  <div class="bubble" style="width:140px;height:140px;left:42%;bottom:10%;animation:float 16s ease-in-out infinite;--d:1s"></div>
+
+  <div class="hero-wrap">
+    <!-- hero background image (replace src below with your photo) -->
+    <div id="heroBg" class="hero-bg" style="background-image:url('hero-placeholder.jpg');"></div>
+    <div class="hero-overlay"></div>
+
+    <div class="container">
+      <header class="hero">
+        <div class="eyebrow">Creative Portfolio</div>
+        <h1 id="hero-name">I'm Your Name <span class="cursor" aria-hidden></span></h1>
+        <p class="tagline">Turning creativity into visuals, and logic into code — I craft cinematic edits, pixel-perfect designs, and clean code with a creative heart.</p>
+        <div class="cta"><a class="btn primary" id="emailBtn" href="mailto:pawanpandey7408281225@gmail.com">Hire / Collaborate</a><a class="btn" href="#whatido">Explore My Skills</a></div>
+      </header>
+    </div>
+  </div>
+
+  <div class="container">
+    <section id="whatido" class="mt-8">
+      <div class="grid">
+        <div class="col-7">
+          <h2 class="section-title" style="font-size:26px;color:#eafffb;margin-bottom:12px">What I Do</h2>
+          <p class="muted" style="max-width:720px">I focus on three pillars — storytelling through edits, visual language through design, and building creative tools & experiences through code. Below are the core strengths I bring to a project.</p>
+
+          <div class="cards mt-8">
+            <article class="card glow" data-delay="0"><div class="icon">🎬</div><h3>Video Editing</h3><p class="muted">Rhythm-matched cuts, cinematic color grading, motion continuity, and clean storytelling for shorts, reels, and montages.</p></article>
+            <article class="card" data-delay="120"><div class="icon">🎨</div><h3>Graphic Design</h3><p class="muted">Branding, posters, thumbnails and motion assets — I design with hierarchy, contrast, and intention.</p></article>
+            <article class="card" data-delay="240"><div class="icon">💻</div><h3>Programming</h3><p class="muted">Responsive websites, interactive prototypes, and small tools — I write clean, maintainable code focused on UX.</p></article>
+          </div>
+        </div>
+
+        <div class="col-5">
+          <aside class="about"><h3 style="margin-bottom:8px">About Me</h3><p class="muted">Hey — I'm a self-driven creator who blends visual storytelling with practical code. I spend mornings editing footage and evenings sketching UI ideas or building small web tools that help my workflow. I may not have every project uploaded yet, but I bring the process, discipline, and taste that make quick learning and polished outcomes natural.</p>
+
+            <div class="mt-8"><h4 style="margin-bottom:8px">Quick Facts</h4>
+              <ul class="muted" style="list-style:none;padding-left:0;line-height:1.7"><li>• Comfortable with Premiere Pro, After Effects, Resolve</li><li>• Design → Photoshop, Illustrator, Figma</li><li>• Web → HTML, CSS, JS, React basics</li><li>• Fast learner, collaborative, deadline-focused</li></ul>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- SHOWREEL (card-style) -->
+    <div class="showreel-wrap">
+      <article class="showreel-card" id="showreelCard">
+        <div class="video-frame" id="videoFrame">
+          <!-- Replace YOUR_VIDEO_ID with your YouTube id OR replace iframe with <video src="your-file.mp4" controls> -->
+          <iframe id="ytFrame" src="https://www.youtube.com/embed/YOUR_VIDEO_ID?rel=0&showinfo=0" title="Showreel" allowfullscreen allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"></iframe>
+        </div>
+        <div class="showreel-meta"><strong>Showreel — Highlight Edit</strong><div class="muted" style="margin-top:6px">Short caption about the edit — tools used, mood, or what you want viewers to feel.</div></div>
+      </article>
+    </div>
+
+    <section class="mt-8">
+      <div class="grid">
+        <div class="col-7">
+          <h2 class="section-title">Skills & Proficiency</h2>
+          <p class="muted">Proficiency bars show where I focus most of my time — practice beats claim. I level up constantly.</p>
+
+          <div class="skill mt-8"><div class="row"><div>Video Editing</div><div>90%</div></div><div class="bar"><i data-width="90%"></i></div></div>
+          <div class="skill"><div class="row"><div>Graphic Design</div><div>85%</div></div><div class="bar"><i data-width="85%"></i></div></div>
+          <div class="skill"><div class="row"><div>Programming</div><div>80%</div></div><div class="bar"><i data-width="80%"></i></div></div>
+        </div>
+
+        <div class="col-5">
+          <div class="about"><h3 style="margin-bottom:10px">Style & Approach</h3><p class="muted">I approach every brief like a short film: find the emotion, support it with rhythm and color, then polish the small technical details. For code, I prioritize UX and reusability so designs translate perfectly to the web.</p>
+
+            <div style="margin-top:16px;display:flex;gap:10px;flex-wrap:wrap"><span class="btn">Premiere</span><span class="btn">After Effects</span><span class="btn">Photoshop</span><span class="btn">React</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="mt-8" style="text-align:center;padding-bottom:20px"><h2 style="font-size:22px;margin-bottom:12px">Let's make something together</h2><p class="muted">If you need edits, motion assets, or a small web tool — I'm open to collaborations and short freelance projects.</p>
+      <div class="cta mt-8"><a class="btn primary" href="mailto:yourmail@example.com">Email Me</a><a class="btn" href="https://instagram.com/yourusername" target="_blank">Instagram</a><a class="btn" href="https://github.com/yourgithub" target="_blank">GitHub</a></div>
+    </section>
+
+    <footer><div class="small">© 2025 Your Name</div><div class="small">Built with a cinematic eye • Available for hire</div></footer>
+  </div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', ()=>{
+      // quick parallax for hero bg, bubbles and hero text (playful & dynamic)
+      const heroBg = document.getElementById('heroBg');
+      const flow = document.querySelector('.flowing-gradient');
+      const bubbles = document.querySelectorAll('.bubble');
+      const heroName = document.getElementById('hero-name');
+
+      // pointer-based parallax for immediate playfulness
+      document.addEventListener('mousemove', (e)=>{
+        const x = (e.clientX / window.innerWidth - 0.5) * 2; // -1..1
+        const y = (e.clientY / window.innerHeight - 0.5) * 2;
+        if(heroBg) heroBg.style.transform = `translate3d(${x * 8}px, ${y * 6}px, 0) scale(1.03)`;
+        if(flow) flow.style.transform = `translate3d(${x * -12}px, ${y * -6}px, 0)`;
+        bubbles.forEach((b,i)=>{ const intensity = (i%2?1:-1); b.style.transform = `translate3d(${x * intensity * 10}px, ${y * intensity * 6}px, 0) scale(${1 + (i%3)*0.03})`; });
+        if(heroName) heroName.style.transform = `translate3d(${x * 10}px, ${y * 8}px, 0)`;
+      }, {passive:true});
+
+      // scroll parallax (layers move at different speeds)
+      window.addEventListener('scroll', ()=>{
+        const s = window.scrollY;
+        if(heroBg) heroBg.style.transform = `translate3d(0, ${s * 0.08}px, 0) scale(1.02)`;
+        if(flow) flow.style.transform = `translateY(${s * -0.03}px)`;
+      }, {passive:true});
+
+      // reveal elements with observer (cards & showreel)
+      const obs = new IntersectionObserver((entries, o)=>{
+        entries.forEach(entry=>{
+          if(entry.isIntersecting){
+            entry.target.classList.add('visible');
+            o.unobserve(entry.target);
+          }
+        });
+      },{threshold:0.15});
+
+      document.querySelectorAll('.card, .showreel-card').forEach((el, idx)=>{ el.style.transitionDelay = (idx*80)+'ms'; obs.observe(el); });
+
+      // skill bar fill
+      const skillObs = new IntersectionObserver((entries, o)=>{ entries.forEach(entry=>{ if(entry.isIntersecting){ entry.target.querySelectorAll('.bar > i').forEach(i=> i.style.width = i.dataset.width || '0%'); o.unobserve(entry.target); } }); },{threshold:0.2});
+      document.querySelectorAll('.skill').forEach(s=> skillObs.observe(s));
+
+      // keyboard accessibility for email button
+      const emailBtn = document.getElementById('emailBtn'); if(emailBtn) emailBtn.addEventListener('keydown',(e)=>{ if(e.key==='Enter') emailBtn.click(); });
+
+      // minor safety: replace hero placeholder if missing with gradient fallback
+      const bg = heroBg && heroBg.style.backgroundImage;
+      if(!bg || bg.includes('hero-placeholder.jpg')){
+        // soften placeholder: add gradient overlay if user hasn't replaced image
+        heroBg.style.background = 'linear-gradient(180deg, rgba(12,18,20,0.4), rgba(8,12,14,0.6))';
+        heroBg.style.filter = 'blur(0px)';
+      }
+    });
+  </script>
+</body>
+</html>
